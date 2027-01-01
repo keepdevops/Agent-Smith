@@ -1,0 +1,33 @@
+# Agent Smith offline install compose (images loaded via docker load).
+# Usage from ~/.agent-smith:
+#   docker compose --profile backend up -d
+
+services:
+  inference-engine:
+    profiles:
+      - backend
+    image: agent-smith:backend
+    container_name: agent-smith-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ${MODELS_HOST_PATH:-./models}:/models
+    command: >
+      --models-dir /models
+      --port 8080
+      --host 0.0.0.0
+      --parallel 5
+      --ctx-size 16384
+      --batch-size 512
+      --ubatch-size 128
+      --cont-batching
+      --threads 4
+      --models-max 1
+    restart: unless-stopped
+
+  dashboard-ui:
+    image: agent-smith:ui
+    container_name: agent-smith-dashboard
+    ports:
+      - "3001:80"
+    restart: unless-stopped

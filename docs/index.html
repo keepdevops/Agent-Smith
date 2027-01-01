@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agent Smith — Multi-agent LLM dashboard</title>
+  <title>Agent Smith, multi-agent LLM dashboard</title>
   <meta name="description" content="Agent Smith fans a prompt to selectable specialist roles over llama.cpp, streams replies in parallel, then synthesizes a plan. Local React dashboard by Bret Kuhne, Coficube LLC." />
   <meta name="author" content="Bret Kuhne, Coficube LLC" />
   <link rel="canonical" href="https://keepdevops.github.io/Agent-Smith/" />
-  <meta property="og:title" content="Agent Smith — Multi-agent LLM dashboard" />
+  <meta property="og:title" content="Agent Smith, multi-agent LLM dashboard" />
   <meta property="og:description" content="Parallel specialist agents on llama-server, streaming React UI, optional three-port model routing. Open source Apache-2.0." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://keepdevops.github.io/Agent-Smith/" />
@@ -50,7 +50,7 @@
           </div>
           <h1 id="hero-title">A multi-agent LLM dashboard on your machine.</h1>
           <p class="lede">
-            Fan one prompt to selectable specialist roles, stream each reply in parallel over llama.cpp, then merge the workers into a synthesis plan—from a React dashboard you run locally or in Docker.
+            Fan one prompt to selectable specialist roles, stream each reply in parallel over llama.cpp, then merge the workers into a synthesis plan, from a React dashboard you run locally or in Docker.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#start">Quick start</a>
@@ -181,33 +181,26 @@
     <section class="section" id="start" aria-labelledby="start-title">
       <div class="wrap">
         <p class="kicker">Quick start</p>
-        <h2 id="start-title">Install, point at models, run.</h2>
+        <h2 id="start-title">One command to install and run.</h2>
         <p class="section-lead">
-          Needs <strong>Docker Compose</strong> (recommended), or <strong>Node.js 18+</strong> plus a compiled <code>llama-server</code> and GGUFs under <code>models/</code> (or <code>MODELS_DIR</code>). Prebuilt GHCR images are not published yet; install currently builds from the application source tree. Full steps: <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a>.
+          Docker is the default. The installer detects OS/arch, installs Docker when needed, loads the offline image bundle, starts the UI and llama.cpp backend, and prints the dashboard URL. Full detail: <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a>.
         </p>
         <div class="commands">
-          <pre class="command"><code><span class="cmt"># public install repo</span>
-git clone https://github.com/keepdevops/Agent-Smith.git agent-smith
-cd agent-smith
-./install.sh</code></pre>
-          <pre class="command"><code><span class="cmt"># interim Docker path (while source is still available to build)</span>
-git clone https://github.com/keepdevops/Agent-Smith-src.git agent-smith-src
-cd agent-smith-src
-mkdir -p models   <span class="cmt"># place at least one .gguf here for the backend profile</span>
-docker compose up -d
-docker compose --profile backend up -d --build
-<span class="cmt"># UI: http://localhost:3001</span></code></pre>
-          <pre class="command"><code><span class="cmt"># bare metal (from the application source tree)</span>
-cp .env.example .env
-npm ci
-./scripts/agent-smith backend   <span class="cmt"># needs llama-server + GGUFs</span>
-npm start                       <span class="cmt"># http://localhost:3000</span>
-<span class="cmt"># three ports — prefer up over legacy cluster</span>
-./scripts/agent-smith up</code></pre>
+          <pre class="command"><code><span class="cmt"># one-command install</span>
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash</code></pre>
+          <pre class="command"><code><span class="cmt"># common flags</span>
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --yes
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --no-models
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --uninstall</code></pre>
+          <pre class="command"><code><span class="cmt"># after install</span>
+<span class="cmt"># Dashboard: http://localhost:3001</span>
+<span class="cmt"># llama-server: http://localhost:8080</span>
+<span class="cmt"># Data: ~/.agent-smith</span></code></pre>
         </div>
         <p class="quick-note">
-          Helper deps on the source tree: stack scripts need <code>lsof</code>; <code>diag</code> needs Python&nbsp;3 and <code>requests</code>.
-          Static UI builds need <code>REACT_APP_LLM_BRIDGE</code> (and usually <code>REACT_APP_LLM_HOST</code>) set before build.
+          Re-runs are idempotent. Default install downloads a small GGUF into <code>~/.agent-smith/models/</code>.
+          On Linux, Docker Engine is installed via get.docker.com when missing (one sudo prompt, or <code>--yes</code>).
+          On macOS, Docker Desktop is used when present, otherwise Colima via Homebrew.
           Full detail:
           <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a>,
           <a href="https://github.com/keepdevops/Agent-Smith/blob/main/README.md">README.md</a>.
@@ -220,26 +213,3 @@ npm start                       <span class="cmt"># http://localhost:3000</span>
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="footer-brand" href="#top">
-            <img src="assets/mark.svg" width="28" height="28" alt="" />
-            Agent Smith
-          </a>
-          <p>Multi-agent llama.cpp dashboard. Owned by Bret Kuhne, Coficube LLC.</p>
-        </div>
-        <ul class="footer-links">
-          <li><a href="https://github.com/keepdevops/Agent-Smith">GitHub repo</a></li>
-          <li><a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a></li>
-          <li><a href="https://github.com/keepdevops/Agent-Smith/blob/main/LICENSE">Apache-2.0</a></li>
-        </ul>
-      </div>
-      <p class="legal">© 2026 Bret Kuhne, Coficube LLC. Part of the Coficube ecosystem.</p>
-    </div>
-  </footer>
-</body>
-</html>

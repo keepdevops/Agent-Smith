@@ -10,28 +10,29 @@ This public repository holds the **website** and **installation material** only.
 
 ## Install
 
-See **[INSTALL.md](INSTALL.md)** for system requirements, Docker Compose, llama.cpp / GGUF setup, and ports.
-
-Quick path:
-
 ```bash
-git clone https://github.com/keepdevops/Agent-Smith.git
-cd Agent-Smith
-./install.sh
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash
 ```
 
-### Prebuilt images status
+One command installs Docker if needed, downloads the offline image bundle for your CPU arch, loads the dashboard + llama.cpp images, starts Compose, and prints **http://localhost:3001**.
 
-Intended runtime images: `ghcr.io/keepdevops/agent-smith:ui` and `ghcr.io/keepdevops/agent-smith:backend`.
+Useful flags:
 
-Those images are **not published yet** (GHCR push from this automation was denied: create package permission). Until they are available, install builds from the application source tree. `install.sh` and `INSTALL.md` document that interim path. Do not expect `docker pull ghcr.io/keepdevops/agent-smith:*` to work yet.
+```bash
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --yes
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --no-models
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --uninstall
+curl -fsSL https://keepdevops.github.io/Agent-Smith/install.sh | bash -s -- --version
+```
+
+See **[INSTALL.md](INSTALL.md)** for system requirements, ports, model setup, and idempotent re-runs.
 
 ## What you get when running
 
 - Sixteen specialist roles (Lead Architect, four slot specialists, optional roles such as Programmer and Foreman, plus Synthesis)
 - Parallel token streaming into per-role panels
-- Up to three model ports (defaults **8080 / 8081 / 8082**)
-- Docker UI on **http://localhost:3001**, or bare-metal React on **http://localhost:3000**
+- Docker UI on **http://localhost:3001**, llama-server on **http://localhost:8080**
+- Default install downloads a small GGUF into `~/.agent-smith/models/` (skip with `--no-models`)
 
 ## License
 
