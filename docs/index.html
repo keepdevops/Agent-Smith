@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Smith — Multi-agent LLM dashboard</title>
+  <meta name="description" content="Agent Smith fans a prompt to selectable specialist roles over llama.cpp, streams replies in parallel, then synthesizes a plan. Local React dashboard by Bret Kuhne, Coficube LLC." />
+  <meta name="author" content="Bret Kuhne, Coficube LLC" />
+  <link rel="canonical" href="https://keepdevops.github.io/Agent-Smith/" />
+  <meta property="og:title" content="Agent Smith — Multi-agent LLM dashboard" />
+  <meta property="og:description" content="Parallel specialist agents on llama-server, streaming React UI, optional three-port model routing. Open source Apache-2.0." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://keepdevops.github.io/Agent-Smith/" />
+  <meta property="og:image" content="https://keepdevops.github.io/Agent-Smith/assets/mark.svg" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Agent Smith home">
+        <img src="assets/mark.svg" width="34" height="34" alt="" />
+        Agent Smith
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Quick start</a>
+        <a href="https://github.com/keepdevops/Agent-Smith">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-plane" aria-hidden="true">
+        <img src="assets/mark.svg" width="512" height="512" alt="" />
+      </div>
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="brand-lockup">
+            <img src="assets/mark.svg" width="64" height="64" alt="" />
+            <span>Agent Smith</span>
+          </div>
+          <h1 id="hero-title">A multi-agent LLM dashboard on your machine.</h1>
+          <p class="lede">
+            Fan one prompt to selectable specialist roles, stream each reply in parallel over llama.cpp, then merge the workers into a synthesis plan—from a React dashboard you run locally or in Docker.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Quick start</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/Agent-Smith">View on GitHub</a>
+          </div>
+          <p class="owner-line">By <strong>Bret Kuhne</strong>, Coficube LLC · Apache-2.0</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="kicker">Demo</p>
+        <h2 id="demo-title">See it in action.</h2>
+        <p class="section-lead">A short narrated walkthrough of Agent Smith.</p>
+        <figure class="demo-figure">
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>Parallel specialist agents answering one prompt in the local React dashboard.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">Key features</p>
+        <h2 id="features-title">Claims that match this repository.</h2>
+        <p class="section-lead">
+          Everything below matches the shipped Agent Smith dashboard and llama.cpp stack, not aspirational copy. This public repository holds the website and install material; application source lives in a separate private tree.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Sixteen specialist roles</h3>
+              <p>Sixteen agents (Lead Architect, four slot specialists, optional roles such as Programmer and Foreman, plus Synthesis). Pick any worker subset; Synthesis runs after workers finish.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Parallel token streaming</h3>
+              <p>Selected roles stream together. Each panel updates as chunks arrive from llama-server (<code>/completion</code> or <code>/v1/chat/completions</code>).</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Three model ports</h3>
+              <p>Defaults <strong>8080 / 8081 / 8082</strong> via <code>REACT_APP_AGENT_PORTS</code>. Prefer the full-stack <code>up</code> path (legacy <code>cluster</code> uses different default GGUF filenames). Route by model filename with <code>DEFAULT_MODEL_PORT_MAP</code> / <code>REACT_APP_MODEL_PORT_MAP</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Filtered model dropdown</h3>
+              <p>Live <code>/v1/models</code> results are queried per agent port. If <code>REACT_APP_MODELS</code> or a non-empty models allowlist is set, the UI <strong>filters</strong> to that allowlist; when nothing matches live, the allowlist is shown and unused <code>REACT_APP_FALLBACK_MODELS</code> entries are appended. Fallback alone applies only when API and allowlist are both empty. <strong>Test models</strong> lives in the configuration panel; Clear KV is in Settings.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Docker or bare metal</h3>
+              <p>Docker Compose serves the UI on port 3001 (optional <code>backend</code> profile for llama-server). Host CLI: <code>agent-smith</code> (<code>backend</code>, <code>up</code>, …). Stack helpers need <code>lsof</code>; <code>diag</code> needs Python&nbsp;3 and <code>requests</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Static builds need a bridge URL</h3>
+              <p>Set <code>REACT_APP_LLM_BRIDGE</code> (and usually <code>REACT_APP_LLM_HOST</code>) <strong>before</strong> a production UI build. Otherwise a static build served with <code>serve</code> or nginx only hits same-origin <code>/completion</code>. Docker Compose already defaults the bridge for the dashboard image.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Prompt → specialists → synthesis.</h2>
+        <p class="section-lead">
+          The dashboard is a React UI. Inference is llama.cpp <code>llama-server</code>. An optional WebSocket helper can fan a prompt to the three agent ports.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Configure</h3>
+            <p>Choose which roles run, a default model, and optional per-role models. Paste pinned context if every run should see the same code or notes.</p>
+          </li>
+          <li>
+            <h3>Run workers</h3>
+            <p>Each selected worker streams with its specialist system prompt. Reachability is checked via <code>/props</code> about every ten seconds; offline disables RUN.</p>
+          </li>
+          <li>
+            <h3>Synthesize</h3>
+            <p>After workers finish, the Synthesis agent receives their outputs and writes a unified master plan in its panel.</p>
+          </li>
+          <li>
+            <h3>Operate the stack</h3>
+            <p>Single server: <code>agent-smith backend</code>. Three ports: prefer <code>up</code> (legacy <code>cluster</code> uses different default filenames). Docker: Compose with or without the <code>backend</code> profile. See <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a> for the current install path.</p>
+          </li>
+        </ol>
+        <p class="section-lead" style="margin-top: 1.75rem;">Roles defined in config:</p>
+        <ul class="role-tags" aria-label="Agent role keys">
+          <li>lead</li>
+          <li>ghost_1</li>
+          <li>ghost_2</li>
+          <li>ghost_3</li>
+          <li>ghost_4</li>
+          <li>programmer</li>
+          <li>devops</li>
+          <li>tech_writer</li>
+          <li>database</li>
+          <li>ux</li>
+          <li>performance</li>
+          <li>reviewer</li>
+          <li>compliance</li>
+          <li>i18n</li>
+          <li>foreman</li>
+          <li>synthesis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="kicker">Quick start</p>
+        <h2 id="start-title">Install, point at models, run.</h2>
+        <p class="section-lead">
+          Needs <strong>Docker Compose</strong> (recommended), or <strong>Node.js 18+</strong> plus a compiled <code>llama-server</code> and GGUFs under <code>models/</code> (or <code>MODELS_DIR</code>). Prebuilt GHCR images are not published yet; install currently builds from the application source tree. Full steps: <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a>.
+        </p>
+        <div class="commands">
+          <pre class="command"><code><span class="cmt"># public install repo</span>
+git clone https://github.com/keepdevops/Agent-Smith.git agent-smith
+cd agent-smith
+./install.sh</code></pre>
+          <pre class="command"><code><span class="cmt"># interim Docker path (while source is still available to build)</span>
+git clone https://github.com/keepdevops/Agent-Smith-src.git agent-smith-src
+cd agent-smith-src
+mkdir -p models   <span class="cmt"># place at least one .gguf here for the backend profile</span>
+docker compose up -d
+docker compose --profile backend up -d --build
+<span class="cmt"># UI: http://localhost:3001</span></code></pre>
+          <pre class="command"><code><span class="cmt"># bare metal (from the application source tree)</span>
+cp .env.example .env
+npm ci
+./scripts/agent-smith backend   <span class="cmt"># needs llama-server + GGUFs</span>
+npm start                       <span class="cmt"># http://localhost:3000</span>
+<span class="cmt"># three ports — prefer up over legacy cluster</span>
+./scripts/agent-smith up</code></pre>
+        </div>
+        <p class="quick-note">
+          Helper deps on the source tree: stack scripts need <code>lsof</code>; <code>diag</code> needs Python&nbsp;3 and <code>requests</code>.
+          Static UI builds need <code>REACT_APP_LLM_BRIDGE</code> (and usually <code>REACT_APP_LLM_HOST</code>) set before build.
+          Full detail:
+          <a href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">INSTALL.md</a>,
+          <a href="https://github.com/keepdevops/Agent-Smith/blob/main/README.md">README.md</a>.
+          Related desktop product:
+          <a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a>.
+        </p>
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/keepdevops/Agent-Smith">Open the repository</a>
+          <a class="btn btn-outline" href="https://github.com/keepdevops/Agent-Smith/blob/main/INSTALL.md">Read INSTALL.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <img src="assets/mark.svg" width="28" height="28" alt="" />
+            Agent Smith
+          </a>
+          <p>Multi-agent llama.cpp dashboard. Owned by Bret Kuhne, Coficube LLC.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/keepdevops/Agent-Smith">GitHub repo</a></li>
+          <li><a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a></li>
+          <li><a href="https://github.com/keepdevops/Agent-Smith/blob/main/LICENSE">Apache-2.0</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Bret Kuhne, Coficube LLC. Part of the Coficube ecosystem.</p>
+    </div>
+  </footer>
+</body>
+</html>
