@@ -193,8 +193,8 @@ ensure_docker_macos() {
   if [[ -d "/Applications/Docker.app" ]]; then
     log "── Starting Docker Desktop"
     open -a Docker || true
-    local i
-    for i in $(seq 1 60); do
+    local _try
+    for _try in $(seq 1 60); do
       if docker_ready; then
         log "✓ Docker Desktop ready"
         return 0
